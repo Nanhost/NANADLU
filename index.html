@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nandotcom · DARK CYBER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #03030a;
+            background-image: 
+                radial-gradient(circle at 10% 20%, #0f1120 0%, #010102 90%),
+                repeating-linear-gradient(45deg, #00ff0802 0px, #00ff0802 2px, #ff00f002 2px, #ff00f002 6px);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', 'Orbitron', 'Segoe UI', monospace;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* grid halus, lebih gelap */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(#0cf1 1px, transparent 1px),
+                linear-gradient(90deg, #f0f1 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* scanline tipis */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                #0cf05 25%, 
+                #f0f005 50%, 
+                #0cf05 75%, 
+                transparent 100%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 999;
+            animation: scanSlow 14s infinite linear;
+        }
+
+        @keyframes scanSlow {
+            0% { top: -120px; }
+            20% { top: 20%; }
+            50% { top: 60%; opacity: 0.15; }
+            80% { top: 85%; }
+            100% { top: 110%; }
+        }
+
+        /* dashboard card lebih gelap, jarak luas */
+        .dashboard {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 1200px;
+            padding: 3rem 3rem 4rem;
+            background: rgba(2, 4, 12, 0.7);
+            backdrop-filter: blur(12px) saturate(120%);
+            -webkit-backdrop-filter: blur(12px) saturate(120%);
+            border: 1px solid #0cf30;
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 0 15px #0cf15, 0 0 5px #f0f10, inset 0 0 10px #0cf05;
+            transition: box-shadow 0.4s ease;
+        }
+
+        /* header dengan N besar, lebih gelap tapi tetap menyala */
+        .cyber-title {
+            text-align: center;
+            margin-bottom: 5rem;      /* lebih renggang ke bawah */
+            filter: drop-shadow(0 0 5px #0cf);
+        }
+
+        .cyber-title h1 {
+            font-size: clamp(4rem, 16vw, 7rem);
+            font-weight: 900;
+            letter-spacing: -6px;
+            color: #c0daff;
+            text-transform: uppercase;
+            line-height: 1;
+            display: inline-block;
+            text-shadow: 
+                2px 2px 0 #0cf80,
+                -2px -2px 0 #f0f80,
+                4px 4px 15px #000;
+        }
+
+        .bigN {
+            font-size: 210%;
+            color: #0cf;
+            text-shadow: 0 0 8px #0cf, 0 0 20px #f0f60;
+            margin-right: -0.1em;
+            transform: skewX(-5deg) scaleY(1.1);
+            display: inline-block;
+            animation: nGlow 3s infinite alternate;
+        }
+
+        .small-letters {
+            font-size: 0.65em;
+            opacity: 0.9;
+            letter-spacing: -2px;
+            filter: drop-shadow(0 0 4px #f0f);
+        }
+
+        @keyframes nGlow {
+            0% { text-shadow: 0 0 4px #0cf, 0 0 10px #f0f; }
+            100% { text-shadow: 0 0 12px #f0f, 0 0 25px #0cf; }
+        }
+
+        /* grid dengan jarak super lega */
+        .kotak-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;               /* jarak antar kotak membesar */
+            margin: 3rem 0 2rem;
+        }
+
+        /* kotak lebih gelap, glow redup, tepi halus */
+        .kotak {
+            background: rgba(0, 6, 15, 0.85);
+            backdrop-filter: blur(5px);
+            border: 1.5px solid #0cf30;
+            border-radius: 40px;
+            padding: 2.8rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #aac3ff;
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 0 8px #0cf20, 0 0 2px #f0f20, inset 0 0 8px #0cf10;
+            border-right: 2px solid #f0f50;
+            border-bottom: 2px solid #f0f50;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* efek glitch halus di border */
+        .kotak::after {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 42px;
+            border: 1px solid #f0f30;
+            opacity: 0.2;
+            pointer-events: none;
+            animation: borderMove 5s infinite alternate;
+        }
+
+        @keyframes borderMove {
+            0% { border-color: #0cf20; opacity: 0.1; }
+            50% { border-color: #f0f30; opacity: 0.3; }
+            100% { border-color: #0cf30; opacity: 0.1; }
+        }
+
+        .kotak span {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1.2;
+            text-shadow: 0 0 5px currentColor;
+        }
+
+        .kotak small {
+            font-size: 0.8rem;
+            color: #ff80c0;
+            letter-spacing: 3px;
+            margin-top: 14px;
+            opacity: 0.7;
+            font-family: monospace;
+        }
+
+        /* hover efek redup tapi tetap terasa */
+        .kotak:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #0cf;
+            box-shadow: 0 0 20px #0cf50, 0 0 10px #f0f40, inset 0 0 15px #0cf20;
+            background: rgba(2, 12, 26, 0.95);
+            transition: 0.2s;
+        }
+
+        .kotak:hover small {
+            color: #ffa0ff;
+            opacity: 1;
+        }
+
+        /* warna border masing2 kotak lebih gelap */
+        .kotak:nth-child(1) { border-top-color: #b0f; border-left-color: #b0f; }
+        .kotak:nth-child(2) { border-top-color: #0bd; border-left-color: #0bd; }
+        .kotak:nth-child(3) { border-top-color: #fb0; border-left-color: #b0f; }
+        .kotak:nth-child(4) { border-top-color: #d60; border-left-color: #2dd; }
+
+        /* footer lebih gelap & jarak atas */
+        .glitch-footer {
+            margin-top: 5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            color: #4f6f8f;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-top: 1px solid #0cf20;
+            padding-top: 2.5rem;
+            letter-spacing: 4px;
+        }
+
+        .glitch-footer span {
+            color: #f6b;
+            animation: blinkDim 3s infinite;
+        }
+
+        @keyframes blinkDim {
+            0%,100% { opacity: 0.5; }
+            50% { opacity: 1; text-shadow: 0 0 8px #f0f; }
+        }
+
+        /* responsive jarak tetap longgar */
+        @media (max-width: 900px) {
+            .kotak-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+            .dashboard {
+                padding: 2rem 2rem 3rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .kotak-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .cyber-title {
+                margin-bottom: 3rem;
+            }
+        }
+
+        /* elemen dekoratif kecil yang lebih gelap */
+        .glow-dot {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #0cf10;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body>
+    <!-- scanline redup -->
+    <div class="scanline"></div>
+    <!-- dua titik cahaya besar tapi redup -->
+    <div class="glow-dot" style="top: 10%; left: 5%; background: #80f; opacity: 0.1;"></div>
+    <div class="glow-dot" style="bottom: 5%; right: 10%; background: #0cf; opacity: 0.1;"></div>
+
+    <main class="dashboard">
+        <div class="cyber-title">
+            <h1>
+                <span class="bigN">N</span>
+                <span class="small-letters">ANDOTCOM</span>
+            </h1>
+            <!-- garis tipis dibawah title -->
+            <div style="width: 200px; height: 2px; background: linear-gradient(90deg, transparent, #0cf40, #f0f40, transparent); margin: 1rem auto 0; filter: blur(1px);"></div>
+        </div>
+
+        <!-- keempat kotak dengan jarak longgar -->
+        <div class="kotak-grid">
+            <a href="https://t.me/NANDOTCOM" target="_blank" rel="noopener noreferrer" class="kotak">
+                <span>APLIKASI</span>
+                <small>// EXE</small>
+            </a>
+            <a href="https://nandotcom.vercel.app" target="_blank" rel="noopener noreferrer" class="kotak">
+                <span>WEB STORE</span>
+                <small>// MARKET</small>
+            </a>
+            <a href="https://n4nnottrash.vercel.app" target="_blank" rel="noopener noreferrer" class="kotak">
+                <span>SOSMED</span>
+                <small>// FEED</small>
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbChTyUHgZWYsRkNYt1S" target="_blank" rel="noopener noreferrer" class="kotak">
+                <span>STOK</span>
+                <small>// LOG</small>
+            </a>
+        </div>
+
+        <div class="glitch-footer">
+            <span>◈</span> NANDOTCOM // CYBER_DARK <span>◈</span>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // efek glitch halus dan random, hanya sebagai bumbu
+            const bigN = document.querySelector('.bigN');
+            const smalls = document.querySelectorAll('.small-letters');
+            
+            setInterval(() => {
+                if (Math.random() > 0.88) {   // lebih jarang biar gak rame
+                    if (bigN) {
+                        bigN.style.transform = `skewX(${Math.random()*4 - 2}deg) scaleY(${1 + Math.random()*0.2})`;
+                        bigN.style.textShadow = `0 0 6px #0cf, 0 0 15px #f0f`;
+                        setTimeout(() => {
+                            bigN.style.transform = 'skewX(-5deg) scaleY(1.1)';
+                            bigN.style.textShadow = '0 0 8px #0cf, 0 0 20px #f0f';
+                        }, 90);
+                    }
+                }
+            }, 1300);
+
+            // tambah efek kecil saat kotak diklik (haptic feel)
+            const kotaks = document.querySelectorAll('.kotak');
+            kotaks.forEach(k => {
+                k.addEventListener('mousedown', () => {
+                    k.style.transform = 'scale(0.98) translateY(-2px)';
+                    k.style.boxShadow = '0 0 10px #0cf, 0 0 20px #f0f';
+                });
+                k.addEventListener('mouseup', () => {
+                    k.style.transform = '';
+                    k.style.boxShadow = '';
+                });
+                k.addEventListener('mouseleave', () => {
+                    k.style.transform = '';
+                    k.style.boxShadow = '';
+                });
+            });
+
+            console.log('🌑 DARK CYBER MODE — jarak longgar, kecerahan turun');
+        })();
+    </script>
+</body>
+</html>
